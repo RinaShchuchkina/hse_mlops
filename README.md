@@ -46,3 +46,15 @@ python -m jupyterlab 01_read_data.ipynb
 ## Обучение в Docker
 
 Запустите Docker Desktop и выполните `docker compose up --build train` из терминала с ключами S3. После обучения в томе `models` появится файл `model.pkl`.
+
+## API
+
+Запустите `docker compose up --build` в терминале с ключами S3. Когда обучение закончится и запустится API, откройте второй терминал и отправьте запрос:
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"latitude":51.51,"longitude":-0.12,"accommodates":2,"bathrooms":1,"bedrooms":1,"beds":1,"minimum_nights":2,"neighbourhood_cleansed":"Westminster","property_type":"Entire rental unit","room_type":"Entire home/apt"}'
+```
+
+Ответ `{"price_gbp":266.66}` — прогноз цены за ночь в фунтах. Чтобы остановить сервисы, выполните `docker compose down` из папки проекта.

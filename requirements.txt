@@ -1,0 +1,4 @@
+boto3==1.38.46
+pandas==2.2.3
+jupyterlab==4.4.3
+ipykernel==6.29.5

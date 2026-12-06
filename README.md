@@ -38,3 +38,7 @@ python -m jupyterlab 01_read_data.ipynb
 ```
 
 Выберите ядро **Python (london-mlops)** и нажмите **Run → Run All Cells**. Ноутбук сохранит копию в `data/train.csv` и проверит, что её можно прочитать, если файл в S3 недоступен.
+
+## Обучение
+
+Запустите `python -m jupyterlab 01_training.ipynb`.

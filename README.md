@@ -42,3 +42,7 @@ python -m jupyterlab 01_read_data.ipynb
 ## Обучение
 
 Запустите `python -m jupyterlab 01_training.ipynb`.
+
+## Обучение в Docker
+
+Запустите Docker Desktop и выполните `docker compose up --build train` из терминала с ключами S3. После обучения в томе `models` появится файл `model.pkl`.

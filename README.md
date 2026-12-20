@@ -81,3 +81,7 @@ python -m jupyterlab 03_mlflow.ipynb
 python -m pip install -r requirements-test.txt
 pytest
 ```
+
+## ci
+
+При push и pull request GitHub запускает pytest. Результат виден во вкладке Actions.

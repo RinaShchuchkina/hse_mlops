@@ -2,6 +2,8 @@
 
 Задача — предсказание цены ночи по характеристикам жилья
 
+CatBoost обучается на логарифме цены. При прогнозе Pipeline применяет экспоненту, чтобы вернуть цену в фунтах.
+
 ## Запуск
 
 В терминале из папки проекта:
@@ -57,7 +59,7 @@ curl -X POST http://127.0.0.1:8000/predict \
   -d '{"latitude":51.51,"longitude":-0.12,"accommodates":2,"bathrooms":1,"bedrooms":1,"beds":1,"minimum_nights":2,"neighbourhood_cleansed":"Westminster","property_type":"Entire rental unit","room_type":"Entire home/apt"}'
 ```
 
-Ответ `{"price_gbp":266.66}` — прогноз цены за ночь в фунтах. Чтобы остановить сервисы, выполните `docker compose down` из папки проекта.
+Ответ `{"price_gbp":235.99}` — прогноз цены за ночь в фунтах. Чтобы остановить сервисы, выполните `docker compose down` из папки проекта.
 
 ## MLflow
 

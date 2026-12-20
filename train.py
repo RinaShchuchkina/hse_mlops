@@ -4,9 +4,10 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import boto3
+import numpy as np
 import pandas as pd
 from catboost import CatBoostRegressor
-from sklearn.compose import ColumnTransformer
+from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from sklearn.pipeline import Pipeline
@@ -47,7 +48,7 @@ def build_pipeline():
         verbose_feature_names_out=False,
     ).set_output(transform='pandas')
     model = CatBoostRegressor(
-        iterations=380,
+        iterations=230,
         depth=6,
         learning_rate=0.05,
         loss_function='MAE',
@@ -57,7 +58,8 @@ def build_pipeline():
         verbose=False,
         allow_writing_files=False,
     )
-    return Pipeline([('preprocessing', preprocessing), ('model', model)])
+    target_model = TransformedTargetRegressor(regressor=model, func=np.log, inverse_func=np.exp)
+    return Pipeline([('preprocessing', preprocessing), ('model', target_model)])
 
 
 def main():
